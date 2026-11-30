@@ -143,6 +143,7 @@ export default function ReprecificarProduto({
 
   return (
     <PricingModal
+      produtoId={produtoId}
       composicao={composicao}
       faixaMercado={faixa}
       precoPiso={piso !== null && Number.isFinite(piso) ? formatBRL(piso) : "—"}

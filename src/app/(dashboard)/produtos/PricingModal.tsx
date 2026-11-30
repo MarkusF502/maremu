@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import CurrencyInput from "@/src/components/CurrencyInput";
 import PosicaoMercado from "@/src/components/PosicaoMercado";
 import DiagnosticoMercado from "@/src/components/DiagnosticoMercado";
+import PecasComparaveis from "@/src/components/PecasComparaveis";
 import {
   descricaoFaixaMercado,
   posicaoPrecoMercado,
@@ -55,8 +56,11 @@ export default function PricingModal({
   onSalvar,
   close,
   recomendacao = null,
+  produtoId = null,
 }: {
   recomendacao?: RecomendacaoCenario | null;
+  // Para a comparação por peça; sem ele, a linha não aparece.
+  produtoId?: string | null;
   composicao?: ComposicaoPreco | null;
   faixaMercado: FaixaMercadoDisponivel | null;
   precoPiso: string;
@@ -126,6 +130,7 @@ export default function PricingModal({
                 {descricaoFaixaMercado(faixaMercado)}
               </p>
             )}
+            <PecasComparaveis produtoId={produtoId} visivel={!loading} />
           </div>
         </header>
 

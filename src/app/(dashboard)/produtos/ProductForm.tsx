@@ -705,6 +705,7 @@ export default function ProductForm({ productId }: { productId?: string }) {
 
       {priceModalOpen && (
         <PricingModal
+          produtoId={createdProductId}
           recomendacao={recomendacao}
           composicao={composicao}
           faixaMercado={mercado?.categoriaId === categoriaId && mercado.faixa?.disponivel
