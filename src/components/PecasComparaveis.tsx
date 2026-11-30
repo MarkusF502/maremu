@@ -69,7 +69,7 @@ export default function PecasComparaveis({
       {aberto && (
         <ul
           id={listaId}
-          className="mm-fade mt-2 max-h-48 space-y-1.5 overflow-y-auto overscroll-contain rounded-xl border border-[#e9eff8] bg-[#fbfcfe] p-2.5"
+          className="mm-fade mt-2 max-h-36 space-y-1.5 overflow-y-auto overscroll-contain rounded-xl border border-[#e9eff8] bg-[#fbfcfe] p-2.5"
         >
           {dados.pecas.map((peca, i) => (
             <li key={i} className="text-[12px] leading-snug">
