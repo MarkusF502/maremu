@@ -31,8 +31,15 @@ export function diagnosticarPrecoMercado(
   return 'sem_diagnostico';
 }
 
+/**
+ * Origem das lojas da amostra: a API compara cada loja só com lojas da mesma
+ * origem. Opcional para aceitar uma API anterior ao campo.
+ */
+export type OrigemAmostra = 'real' | 'demo_sintetico' | 'catalogo_mapeado';
+
 export type FaixaMercadoDisponivel = {
   disponivel: true;
+  origem_amostra?: OrigemAmostra;
   sub_categoria: { id: number; nome: string };
   n_lojas: number;
   filtros_aplicados: ('posicionamento' | 'faixa_faturamento')[];
@@ -43,6 +50,7 @@ export type FaixaMercadoDisponivel = {
 
 export type FaixaMercadoResposta = FaixaMercadoDisponivel | {
   disponivel: false;
+  origem_amostra?: OrigemAmostra;
   motivo:
     | 'categoria_sem_classificacao'
     | 'sub_categoria_nao_comparavel'
@@ -52,11 +60,22 @@ export type FaixaMercadoResposta = FaixaMercadoDisponivel | {
 const money = (value: number) =>
   value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
+/**
+ * Aviso de origem no texto da faixa: amostra de demonstração nunca aparece
+ * como se fosse mercado real.
+ */
+const AVISO_ORIGEM: Record<OrigemAmostra, string> = {
+  real: '',
+  demo_sintetico: ' (lojas simuladas)',
+  catalogo_mapeado: ' (preços reais de catálogos)',
+};
+
 export function descricaoFaixaMercado(faixa: FaixaMercadoDisponivel): string {
   const porte = faixa.filtros_aplicados.includes('faixa_faturamento')
     ? ' de porte parecido com a sua'
     : '';
-  return `Lojas semelhantes vendem entre ${money(faixa.preco.p25)} e ${money(faixa.preco.p75)} (mediana ${money(faixa.preco.mediana)}), com base em ${faixa.n_lojas} lojas${porte}.`;
+  const origem = faixa.origem_amostra ? AVISO_ORIGEM[faixa.origem_amostra] ?? '' : '';
+  return `Lojas semelhantes vendem entre ${money(faixa.preco.p25)} e ${money(faixa.preco.p75)} (mediana ${money(faixa.preco.mediana)}), com base em ${faixa.n_lojas} lojas${porte}${origem}.`;
 }
 
 export type PosicaoPrecoMercado = 'abaixo da faixa' | 'dentro da faixa' | 'acima da faixa';
